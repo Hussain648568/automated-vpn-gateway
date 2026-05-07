@@ -1,0 +1,227 @@
+{
+  "name": "Net-Sec-project",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -416,
+        -32
+      ],
+      "id": "c67898ad-e759-4632-926a-78289fe9fe9a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/home/node/pfsense_logs/pfsense.log",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "4dc79b54-00e5-46da-a2dd-a2fa6d4281f9",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/home/node/pfsense(2).log",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        112,
+        -32
+      ],
+      "id": "dd9329ec-6d63-47fc-9ef5-4bbf4ef453d5",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "command": "python3 /home/node/parse_logs.py\n\n"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -32
+      ],
+      "id": "8c6c6d37-2a9a-4cc8-9947-167750491613",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "command": "python3 /home/node/trim_logs.py\n"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        -32
+      ],
+      "id": "e7728580-91ff-468c-bebd-14470fec0fba",
+      "name": "Execute Command1"
+    },
+    {
+      "parameters": {
+        "command": "python3 /home/node/anomaly_detector.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        528,
+        -32
+      ],
+      "id": "d6872dd9-4283-4d81-ace4-a9be604a8114",
+      "name": "Execute Command2"
+    },
+    {
+      "parameters": {
+        "command": "source /home/node/venv/bin/activate&&python /home/node/geolocation_alert.py\n"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        752,
+        -32
+      ],
+      "id": "0af2ee74-be4a-42c2-9c1e-eb47eb9b336b",
+      "name": "Execute Command3"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "daysInterval": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -272,
+        176
+      ],
+      "id": "19513321-b7f1-4ca1-9c67-88ba3d05d823",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "command": "source /home/node/venv/bin/activate&&python /home/node/send_alerts.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        208
+      ],
+      "id": "ad268008-0631-4128-8c66-8102bc65c9f8",
+      "name": "Execute Command4"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Command1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command1": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Execute Command2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command2": {
+      "main": [
+        [
+          {
+            "node": "Execute Command3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Execute Command4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d2589715-cc83-49cc-b2a6-6f80b898ac70",
+  "meta": {
+    "instanceId": "3983f2d491d53debfa76ff67a23f6e216ab941bdf69a1d784e0965a047073776"
+  },
+  "id": "6RVrb8RqkJukrO05",
+  "tags": []
+}

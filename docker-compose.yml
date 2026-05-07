@@ -1,0 +1,24 @@
+version: "3"
+
+services:
+  n8n:
+    build: .
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Karachi
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin                   # ← Change this to your preferred username
+      - N8N_BASIC_AUTH_PASSWORD=your_password_here  # ← Change this to a strong password
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+      - /var/log/pfsense.log:/home/node/pfsense_logs/pfsense.log:rw
+      - /mnt/data/vpnlogs:/home/node
+      - /mnt/data/vpnlogs/pfsense.jsonl:/home/node/pfsense.jsonl:rw
+      - /mnt/data/vpnlogs/alert.txt:/home/node/alert.txt:rw
+      - /mnt/data/vpnlogs/bad_ip_dataset.txt:/home/node/bad_ip_dataset.txt:ro
+      - /mnt/data/vpnlogs/alert_geo_location.txt:/home/node/alert_geo_location.txt:rw
